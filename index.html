@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2 MakeUp Studio — Luxury Bridal Artistry, Narela, Delhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pearl:#FFFCFA;
+  --champagne:#DDB892;
+  --rose-gold:#E6B8A2;
+  --blush:#FCE8E6;
+  --ivory:#FAF7F2;
+  --gold:#C7A76C;
+  --charcoal:#3A3A3A;
+  --pink:#F5D4D8;
+  --gold-deep:#A9824F;
+  --line:rgba(58,58,58,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+
+.img-bg{background-size:cover;background-position:center;background-repeat:no-repeat;}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--pearl);
+  color:var(--charcoal);
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:var(--pearl);}
+
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:.01em;}
+.serif-i{font-style:italic;font-weight:500;}
+.eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:1.1rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  display:flex;align-items:center;gap:16px;
+}
+.eyebrow::before{content:'';width:38px;height:1px;background:var(--gold);display:inline-block;}
+
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+.container{max-width:1240px;margin:0 auto;padding:0 32px;}
+section{position:relative;}
+
+/* ============ SHIMMER PARTICLES ============ */
+.shimmer-field{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+.shimmer{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle, rgba(199,167,108,.9) 0%, rgba(199,167,108,0) 70%);
+  animation:floatUp linear infinite;
+  opacity:0;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0) scale(.4);opacity:0;}
+  10%{opacity:.65;}
+  90%{opacity:.4;}
+  100%{transform:translateY(-110vh) translateX(var(--drift)) scale(1);opacity:0;}
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 48px;
+  transition:all .45s ease;
+  mix-blend-mode:normal;
+}
+.nav.scrolled{
+  background:rgba(255,252,250,.86);
+  backdrop-filter:blur(16px);
+  padding:14px 48px;
+  box-shadow:0 1px 0 var(--line);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;font-weight:600;letter-spacing:.08em;
+  color:var(--charcoal);
+}
+.logo span{color:var(--gold-deep);font-style:italic;}
+.nav-links{display:flex;gap:38px;align-items:center;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;}
+.nav-links a{position:relative;padding-bottom:6px;transition:color .3s;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold-deep);transition:width .35s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  border:1px solid var(--gold);
+  padding:11px 26px;border-radius:30px;
+  font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  transition:all .35s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--pearl);}
+
+/* ============ HERO ============ */
+.hero{
+  height:100vh;min-height:680px;position:relative;display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-slides{position:absolute;inset:0;}
+.hero-slide{
+  position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease;
+  background:#EAE3DC;
+}
+.hero-slide.active{opacity:1;}
+.hero-slide::after{
+  content:attr(data-label);
+  position:absolute;bottom:64px;right:64px;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;
+  letter-spacing:.18em;color:rgba(255,255,255,.85);text-transform:uppercase;
+}
+.hero-slide .glyph{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:min(48vw,560px);color:rgba(255,255,255,.16);
+  letter-spacing:-.02em;line-height:1;transform:translate(12%,8%);
+  user-select:none;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(100deg, rgba(255,252,250,.95) 0%, rgba(255,252,250,.78) 38%, rgba(255,252,250,.18) 70%, rgba(255,252,250,0) 100%);
+}
+.hero-content{position:relative;z-index:3;max-width:680px;padding:0 48px;}
+.hero-content .eyebrow{margin-bottom:28px;}
+.hero-content h1{
+  font-size:clamp(2.6rem,6vw,4.6rem);
+  line-height:1.08;color:var(--charcoal);margin-bottom:24px;
+}
+.hero-content p{
+  font-size:1.08rem;line-height:1.8;color:#6b6b6b;max-width:480px;margin-bottom:40px;
+  font-weight:300;
+}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:17px 34px;border-radius:50px;
+  font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+  transition:all .4s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+}
+.btn-gold{background:var(--charcoal);color:var(--pearl);}
+.btn-gold:hover{background:var(--gold-deep);transform:translateY(-3px);box-shadow:0 14px 30px -10px rgba(169,130,79,.6);}
+.btn-outline{border:1px solid var(--charcoal);color:var(--charcoal);}
+.btn-outline:hover{background:var(--charcoal);color:var(--pearl);transform:translateY(-3px);}
+.btn-wa{background:transparent;border:1px solid var(--gold);color:var(--gold-deep);}
+.btn-wa:hover{background:var(--gold);color:#fff;transform:translateY(-3px);}
+
+.hero-dots{position:absolute;bottom:48px;left:48px;z-index:3;display:flex;gap:10px;}
+.hero-dot{width:34px;height:2px;background:rgba(58,58,58,.22);cursor:pointer;transition:.4s;position:relative;overflow:hidden;}
+.hero-dot.active{background:rgba(58,58,58,.18);}
+.hero-dot.active::after{content:'';position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--gold-deep);animation:fillDot 6s linear forwards;}
+@keyframes fillDot{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+.hero-dot::after{transform-origin:left;}
+
+.scroll-cue{
+  position:absolute;bottom:48px;right:48px;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.2em;
+  font-size:.85rem;color:var(--charcoal);text-transform:uppercase;
+}
+.scroll-cue .line{width:1px;height:46px;background:linear-gradient(to bottom, var(--gold) 0%, transparent 100%);animation:scrollLine 2.2s ease-in-out infinite;}
+@keyframes scrollLine{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* ============ SECTION HEADERS ============ */
+.section-head{text-align:center;max-width:680px;margin:0 auto 64px;}
+.section-head h2{font-size:clamp(2.2rem,4.4vw,3.4rem);margin-top:18px;line-height:1.15;}
+.section-head p{margin-top:18px;color:#7a7a7a;font-size:1rem;line-height:1.8;}
+.section-pad{padding:120px 0;}
+
+/* ============ MARQUEE / CATEGORIES STRIP ============ */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:26px 0;overflow:hidden;background:var(--ivory);
+}
+.marquee-track{display:flex;gap:64px;white-space:nowrap;animation:scrollX 38s linear infinite;}
+@keyframes scrollX{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-track span{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;
+  letter-spacing:.08em;color:var(--charcoal);display:flex;align-items:center;gap:24px;
+}
+.marquee-track span::after{content:'✦';color:var(--gold);font-size:.9rem;}
+
+/* ============ PORTFOLIO MASONRY ============ */
+.masonry{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:160px;gap:16px;
+}
+.m-item{
+  border-radius:6px;position:relative;overflow:hidden;cursor:pointer;
+  display:flex;align-items:flex-end;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.m-item:hover{transform:translateY(-6px);}
+.m-item .tag{
+  position:relative;z-index:2;padding:20px;color:#fff;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;letter-spacing:.05em;
+  transform:translateY(14px);opacity:0;transition:all .5s ease;
+}
+.m-item:hover .tag{transform:translateY(0);opacity:1;}
+.m-item::before{content:'';position:absolute;inset:0;opacity:.92;transition:transform .8s ease;}
+.m-item:hover::before{transform:scale(1.08);}
+.m-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(58,58,58,.65) 0%, rgba(58,58,58,0) 55%);opacity:0;transition:opacity .5s;}
+.m-item:hover::after{opacity:1;}
+.m-item.span2{grid-column:span 2;}
+.m-item.row2{grid-row:span 2;}
+
+.m1::before{background:#EAE3DC;}
+.m2::before{background:#EAE3DC;}
+.m3::before{background:#EAE3DC;}
+.m4::before{background:#EAE3DC;}
+.m5::before{background:#EAE3DC;}
+.m6::before{background:#EAE3DC;}
+.m7::before{background:#EAE3DC;}
+.m8::before{background:#EAE3DC;}
+.m9::before{background:#EAE3DC;}
+.m10::before{background:#EAE3DC;}
+
+.gallery-cta{text-align:center;margin-top:56px;}
+
+/* ============ SIGNATURE LOOKS ============ */
+.looks-rail{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;}
+.looks-rail::-webkit-scrollbar{display:none;}
+.look-card{
+  scroll-snap-align:start;min-width:300px;flex:1;
+  border-right:1px solid var(--line);padding:48px 36px;
+  transition:background .45s;position:relative;
+}
+.look-card:last-child{border-right:none;}
+.look-card:hover{background:var(--ivory);}
+.look-num{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;
+  color:var(--gold);letter-spacing:.2em;margin-bottom:60px;display:block;
+}
+.look-card .swatch{
+  width:100%;height:130px;border-radius:4px;margin-bottom:28px;
+  transition:transform .5s ease;
+}
+.look-card:hover .swatch{transform:scale(1.04);}
+.look-card h3{font-size:1.35rem;margin-bottom:10px;line-height:1.3;}
+.look-card p{font-size:.88rem;color:#8a8a8a;line-height:1.7;}
+
+/* ============ SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.service-cell{
+  background:var(--pearl);padding:42px 36px;transition:all .4s;
+  display:flex;flex-direction:column;gap:14px;min-height:170px;justify-content:center;
+}
+.service-cell:hover{background:var(--blush);}
+.service-cell .si{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-deep);font-size:.95rem;letter-spacing:.1em;}
+.service-cell h4{font-size:1.18rem;font-weight:600;}
+
+/* ============ TRANSFORMATION JOURNEY ============ */
+.journey{position:relative;}
+.journey-line{
+  position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);
+  transform:translateX(-50%);
+}
+.journey-row{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;margin-bottom:64px;}
+.journey-row:nth-child(even) .journey-text{grid-column:3;text-align:left;}
+.journey-row:nth-child(odd) .journey-text{grid-column:1;text-align:right;}
+.journey-row:nth-child(even) .journey-step{grid-column:1;}
+.journey-row:nth-child(odd) .journey-step{grid-column:3;}
+.journey-num{
+  grid-column:2;justify-self:center;
+  width:62px;height:62px;border-radius:50%;
+  border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--gold-deep);
+  background:var(--pearl);position:relative;z-index:2;
+}
+.journey-text h3{font-size:1.5rem;margin-bottom:8px;}
+.journey-text p{color:#8a8a8a;font-size:.92rem;line-height:1.8;max-width:340px;}
+.journey-row:nth-child(odd) .journey-text p{margin-left:auto;}
+.journey-step{
+  height:140px;border-radius:6px;opacity:.85;
+}
+
+/* ============ WHY CHOOSE ============ */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.why-cell{
+  background:var(--pearl);padding:44px 32px;text-align:center;
+  transition:all .45s cubic-bezier(.22,1,.36,1);
+}
+.why-cell:hover{background:var(--charcoal);color:var(--pearl);transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(58,58,58,.4);}
+.why-cell .num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.2rem;color:var(--gold);display:block;margin-bottom:18px;}
+.why-cell h4{font-size:1.05rem;margin-bottom:10px;}
+.why-cell p{font-size:.85rem;color:#9a9a9a;line-height:1.7;}
+.why-cell:hover p{color:#cfcfcf;}
+
+/* ============ BEFORE/AFTER SLIDER ============ */
+.ba-wrap{max-width:760px;margin:0 auto;}
+.ba-slider{
+  position:relative;width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;
+  box-shadow:0 30px 70px -30px rgba(58,58,58,.35);
+}
+.ba-before,.ba-after{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.ba-before{background:#DDD7D0;}
+.ba-after{background:#EAE3DC;}
+.ba-after{clip-path:inset(0 0 0 50%);}
+.ba-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(58,58,58,.55);}
+.ba-after .ba-label{color:rgba(255,255,255,.85);}
+.ba-divider{
+  position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--pearl);
+  transform:translateX(-1px);cursor:ew-resize;box-shadow:0 0 0 1px rgba(0,0,0,.05);
+}
+.ba-handle{
+  position:absolute;top:50%;left:50%;width:48px;height:48px;border-radius:50%;
+  background:var(--pearl);transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px -8px rgba(58,58,58,.4);
+  font-size:1rem;color:var(--gold-deep);
+}
+.ba-tag{position:absolute;top:20px;font-family:'Manrope',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:8px 16px;border-radius:30px;background:rgba(255,255,255,.85);color:var(--charcoal);}
+.ba-tag.left{left:20px;}
+.ba-tag.right{right:20px;}
+
+/* ============ TESTIMONIALS ============ */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.test-card{
+  background:rgba(255,255,255,.55);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:12px;padding:40px 32px;
+  box-shadow:0 24px 60px -30px rgba(199,167,108,.35);
+  transition:transform .5s ease;
+}
+.test-card:hover{transform:translateY(-8px);}
+.stars{color:var(--gold);letter-spacing:.15em;margin-bottom:18px;font-size:.95rem;}
+.test-card p{font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.18rem;line-height:1.7;color:var(--charcoal);margin-bottom:24px;}
+.test-name{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
+.test-role{font-size:.78rem;color:#9a9a9a;margin-top:4px;}
+
+/* ============ INSTAGRAM WALL ============ */
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+.insta-item{aspect-ratio:1;position:relative;overflow:hidden;cursor:pointer;}
+.insta-item::before{content:'';position:absolute;inset:0;transition:transform .6s ease;}
+.insta-item:hover::before{transform:scale(1.12);}
+.insta-item::after{
+  content:'@a2makeupstudio';position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  background:rgba(58,58,58,.4);opacity:0;transition:opacity .4s;
+}
+.insta-item:hover::after{opacity:1;}
+.ig1::before{background:#EAE3DC;}
+.ig2::before{background:#EAE3DC;}
+.ig3::before{background:#EAE3DC;}
+.ig4::before{background:#EAE3DC;}
+.ig5::before{background:#EAE3DC;}
+.ig6::before{background:#EAE3DC;}
+.ig7::before{background:#EAE3DC;}
+.ig8::before{background:#EAE3DC;}
+.ig9::before{background:#EAE3DC;}
+.ig10::before{background:#EAE3DC;}
+.ig11::before{background:#EAE3DC;}
+.ig12::before{background:#EAE3DC;}
+
+/* ============ PRODUCTS ============ */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.product-card{text-align:center;}
+.product-img{
+  aspect-ratio:3/4;border-radius:6px;margin-bottom:20px;
+  background:#EAE3DC;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  transition:transform .5s;
+}
+.product-card:hover .product-img{transform:translateY(-6px);}
+.product-img .pi{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-deep);font-size:1.05rem;letter-spacing:.1em;}
+.product-card h4{font-size:1rem;margin-bottom:6px;}
+.product-card .pcat{font-size:.78rem;color:#9a9a9a;letter-spacing:.08em;text-transform:uppercase;}
+
+/* ============ STUDIO EXPERIENCE ============ */
+.studio-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:240px 240px;gap:16px;}
+.studio-item{border-radius:6px;position:relative;display:flex;align-items:flex-end;padding:24px;overflow:hidden;}
+.studio-item span{
+  font-family:'Cormorant Garamond',serif;font-style:italic;color:#fff;font-size:1.2rem;letter-spacing:.06em;
+  position:relative;z-index:2;
+}
+.studio-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(58,58,58,.55),rgba(58,58,58,.05));}
+.s1{grid-row:span 2;background:linear-gradient(160deg,#E6B8A2,#DDB892);}
+.s2{background:#EAE3DC;}
+.s3{background:#EAE3DC;}
+.s4{background:#EAE3DC;}
+.s5{background:#EAE3DC;}
+
+/* ============ LOOK FINDER QUIZ ============ */
+.quiz-box{
+  max-width:640px;margin:0 auto;background:var(--ivory);border-radius:12px;
+  padding:56px;text-align:center;border:1px solid var(--line);
+}
+.quiz-step{display:none;}
+.quiz-step.active{display:block;animation:fadeUp .5s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px;}
+.quiz-opt{
+  padding:20px;border:1px solid var(--line);border-radius:8px;cursor:pointer;
+  font-size:.92rem;transition:all .3s;background:var(--pearl);
+}
+.quiz-opt:hover{border-color:var(--gold);background:var(--blush);}
+.quiz-result h3{margin-bottom:14px;font-size:1.8rem;}
+.quiz-result p{color:#8a8a8a;margin-bottom:28px;line-height:1.8;}
+.quiz-progress{height:2px;background:var(--line);border-radius:2px;margin-bottom:36px;overflow:hidden;}
+.quiz-progress-bar{height:100%;background:var(--gold);width:33%;transition:width .5s ease;}
+
+/* ============ COUNTDOWN PLANNER ============ */
+.timeline{display:flex;flex-direction:column;gap:0;border-left:1px solid var(--line);max-width:760px;margin:0 auto;}
+.tl-item{display:flex;gap:32px;padding:30px 0 30px 36px;position:relative;}
+.tl-item::before{
+  content:'';position:absolute;left:-6px;top:36px;width:11px;height:11px;border-radius:50%;
+  background:var(--pearl);border:2px solid var(--gold);
+}
+.tl-when{
+  font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-deep);
+  min-width:170px;font-size:1.1rem;letter-spacing:.05em;
+}
+.tl-what h4{font-size:1.05rem;margin-bottom:6px;}
+.tl-what p{font-size:.88rem;color:#9a9a9a;line-height:1.7;}
+
+/* ============ BOOKING ============ */
+.booking-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.booking-form{display:flex;flex-direction:column;gap:18px;}
+.booking-form label{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a;margin-bottom:6px;display:block;}
+.booking-form input,.booking-form select{
+  width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:6px;
+  font-family:'Manrope',sans-serif;font-size:.92rem;background:var(--pearl);
+  transition:border-color .3s;
+}
+.booking-form input:focus,.booking-form select:focus{outline:none;border-color:var(--gold);}
+.booking-side{
+  border-radius:10px;background:#FCE8E6;
+  padding:48px;color:var(--charcoal);
+}
+.booking-side h3{font-size:1.8rem;margin-bottom:18px;}
+.booking-side p{font-size:.92rem;line-height:1.8;margin-bottom:28px;color:#5a4a44;}
+.booking-side ul{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:.88rem;}
+.booking-side li{display:flex;gap:12px;align-items:flex-start;}
+.booking-side li::before{content:'✦';color:var(--gold-deep);}
+
+/* ============ LOCATION ============ */
+.loc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+.loc-info{padding:56px;background:var(--ivory);display:flex;flex-direction:column;justify-content:center;}
+.loc-info h3{font-size:1.9rem;margin-bottom:18px;}
+.loc-info address{font-style:normal;line-height:2;color:#7a7a7a;margin-bottom:30px;font-size:.95rem;}
+.loc-map{min-height:420px;}
+.loc-map iframe{width:100%;height:100%;border:0;display:block;filter:saturate(.85);}
+
+/* ============ FOOTER ============ */
+footer{background:var(--charcoal);color:#cfcfcf;padding:80px 0 32px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:48px;margin-bottom:64px;}
+.footer-grid h4{color:var(--pearl);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px;font-weight:600;}
+.footer-grid p,.footer-grid a{font-size:.88rem;color:#a8a8a8;line-height:2;}
+.footer-grid a:hover{color:var(--gold);}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--pearl);margin-bottom:16px;}
+.footer-logo span{color:var(--gold);font-style:italic;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding-top:28px;
+  display:flex;justify-content:space-between;font-size:.78rem;color:#8a8a8a;
+  letter-spacing:.05em;flex-wrap:wrap;gap:10px;
+}
+
+/* ============ WHATSAPP FLOAT ============ */
+.wa-float{
+  position:fixed;bottom:90px;right:28px;z-index:200;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(160deg,var(--gold),var(--gold-deep));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 34px -10px rgba(169,130,79,.6);
+  animation:pulse 2.6s ease-in-out infinite;
+  color:#fff;
+}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px -10px rgba(169,130,79,.6);}50%{box-shadow:0 14px 34px -10px rgba(169,130,79,.95),0 0 0 10px rgba(199,167,108,.12);}}
+.wa-float svg{width:28px;height:28px;}
+
+/* ============ MOBILE BOTTOM NAV ============ */
+.mobile-nav{display:none;}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease, transform .9s cubic-bezier(.22,1,.36,1);}
+.reveal.show{opacity:1;transform:translateY(0);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){
+  .masonry{grid-template-columns:repeat(2,1fr);}
+  .m-item.span2{grid-column:span 2;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .test-grid{grid-template-columns:1fr;}
+  .insta-grid{grid-template-columns:repeat(3,1fr);}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .studio-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .s1{grid-row:auto;}
+  .booking-wrap{grid-template-columns:1fr;gap:40px;}
+  .loc-wrap{grid-template-columns:1fr;}
+  .loc-map{min-height:320px;}
+  .journey-row{grid-template-columns:1fr;text-align:left !important;}
+  .journey-row .journey-text{grid-column:1 !important;text-align:left !important;}
+  .journey-row .journey-step{grid-column:1 !important;display:none;}
+  .journey-num{grid-column:1 !important;justify-self:flex-start;margin-bottom:16px;}
+  .journey-text p{margin-left:0 !important;}
+  .journey-line{display:none;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:680px){
+  .nav{padding:18px 20px;}
+  .nav-links{display:none;}
+  .container{padding:0 20px;}
+  .hero-content{padding:0 20px;}
+  .hero-content h1{font-size:2.6rem;}
+  .hero-overlay{background:linear-gradient(180deg, rgba(255,252,250,.96) 0%, rgba(255,252,250,.7) 50%, rgba(255,252,250,.25) 100%);}
+  .hero-slide .glyph{font-size:80vw;justify-content:center;transform:translateY(20%);opacity:.5;}
+  .scroll-cue{display:none;}
+  .hero-dots{left:20px;bottom:90px;}
+  .section-pad{padding:80px 0;}
+  .masonry{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;}
+  .m-item.span2{grid-column:span 2;}
+  .looks-rail{flex-direction:column;}
+  .look-card{min-width:auto;border-right:none;border-bottom:1px solid var(--line);}
+  .services-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .insta-grid{grid-template-columns:repeat(3,1fr);}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .studio-grid{grid-template-columns:1fr;grid-template-rows:auto;}
+  .studio-item{height:180px;}
+  .quiz-box{padding:32px 24px;}
+  .quiz-options{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:36px;}
+  body{padding-bottom:64px;}
+  .wa-float{bottom:84px;}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:150;
+    background:rgba(255,252,250,.92);backdrop-filter:blur(18px);
+    border-top:1px solid var(--line);justify-content:space-around;
+    padding:12px 0 18px;
+  }
+  .mobile-nav a{
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a;
+    transition:color .3s;
+  }
+  .mobile-nav a.active{color:var(--gold-deep);}
+  .mobile-nav svg{width:20px;height:20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="shimmer-field" id="shimmerField"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="logo">A2 <span>Studio</span></a>
+  <div class="nav-links">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#journey">Experience</a>
+    <a href="#testimonials">Brides</a>
+    <a href="#location">Studio</a>
+  </div>
+  <a href="#booking" class="nav-cta">Book Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-slides" id="heroSlides">
+    <!-- IMAGE HERE: Bridal Makeup hero photo -->
+  <div class="hero-slide img-bg active" data-label="Bridal Makeup" style="background-image:url('images/bridal-makeup-hero.jpg');"><div class="glyph">01</div></div>
+    <!-- IMAGE HERE: Reception Makeup hero photo -->
+  <div class="hero-slide img-bg" data-label="Reception Makeup" style="background-image:url('images/reception-makeup-hero.jpg');"><div class="glyph">02</div></div>
+    <!-- IMAGE HERE: Engagement Makeup hero photo -->
+  <div class="hero-slide img-bg" data-label="Engagement Makeup" style="background-image:url('images/engagement-makeup-hero.jpg');"><div class="glyph">03</div></div>
+    <!-- IMAGE HERE: HD & Airbrush hero photo -->
+  <div class="hero-slide img-bg" data-label="HD &amp; Airbrush" style="background-image:url('images/hd-airbrush-hero.jpg');"><div class="glyph">04</div></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="eyebrow">A2 MakeUp Studio · Narela, Delhi</div>
+    <h1>Every Bride Deserves<br>To Feel <span class="serif-i">Extraordinary</span></h1>
+    <p>Luxury bridal artistry crafted to enhance your natural beauty, hold through every ritual, and create the look you'll see in your wedding photographs for a lifetime.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-gold">Book Bridal Consultation</a>
+      <a href="#portfolio" class="btn btn-outline">View Bridal Portfolio</a>
+      <a href="https://wa.me/911234567890?text=Hello%20A2%20MakeUp%20Studio%2C%0AI%20would%20like%20information%20about%20bridal%20makeup%20packages%2C%20HD%20makeup%2C%20airbrush%20makeup%2C%20bridal%20hairstyling%2C%20and%20booking%20availability." class="btn btn-wa" target="_blank">WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- CATEGORY MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Bridal Makeup</span><span>Reception Makeup</span><span>Engagement Makeup</span><span>Party Makeup</span><span>Fashion Makeup</span><span>Airbrush Makeup</span><span>HD Makeup</span><span>Celebrity Makeup</span>
+    <span>Bridal Makeup</span><span>Reception Makeup</span><span>Engagement Makeup</span><span>Party Makeup</span><span>Fashion Makeup</span><span>Airbrush Makeup</span><span>HD Makeup</span><span>Celebrity Makeup</span>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="section-pad" id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">The Portfolio</div>
+      <h2>A Gallery of <span class="serif-i">Transformations</span></h2>
+      <p>From temple ceremonies to reception runways — every face tells a different bridal story. Tap any frame for the full look.</p>
+    </div>
+    <div class="masonry reveal">
+      <!-- IMAGE HERE: Traditional Bride - Red & Gold -->
+      <div class="m-item img-bg m1 span2 row2" style="background-image:url('images/portfolio-traditional-bride.jpg');"><div class="tag">Traditional Bride · Red &amp; Gold</div></div>
+      <!-- IMAGE HERE: Modern Minimal Bride -->
+      <div class="m-item img-bg m2" style="background-image:url('images/portfolio-modern-bride.jpg');"><div class="tag">Modern Minimal Bride</div></div>
+      <!-- IMAGE HERE: Reception Look - Soft Glam -->
+      <div class="m-item img-bg m3" style="background-image:url('images/portfolio-reception-look.jpg');"><div class="tag">Reception Look · Soft Glam</div></div>
+      <!-- IMAGE HERE: HD Bridal Finish -->
+      <div class="m-item img-bg m4 row2" style="background-image:url('images/portfolio-hd-finish.jpg');"><div class="tag">HD Bridal Finish</div></div>
+      <!-- IMAGE HERE: Engagement Glow -->
+      <div class="m-item img-bg m5" style="background-image:url('images/portfolio-engagement-glow.jpg');"><div class="tag">Engagement Glow</div></div>
+      <!-- IMAGE HERE: Editorial Fashion Shoot -->
+      <div class="m-item img-bg m6 span2" style="background-image:url('images/portfolio-fashion-shoot.jpg');"><div class="tag">Editorial Fashion Shoot</div></div>
+      <!-- IMAGE HERE: Party Makeup - Smokey Eye -->
+      <div class="m-item img-bg m7" style="background-image:url('images/portfolio-party-smokey-eye.jpg');"><div class="tag">Party Makeup · Smokey Eye</div></div>
+      <!-- IMAGE HERE: Bridal Jewelry Styling -->
+      <div class="m-item img-bg m8" style="background-image:url('images/portfolio-jewelry-styling.jpg');"><div class="tag">Bridal Jewelry Styling</div></div>
+      <!-- IMAGE HERE: Before & After Transformation -->
+      <div class="m-item img-bg m9 span2" style="background-image:url('images/portfolio-before-after.jpg');"><div class="tag">Before &amp; After Transformation</div></div>
+      <!-- IMAGE HERE: Close-up Beauty Portrait -->
+      <div class="m-item img-bg m10" style="background-image:url('images/portfolio-beauty-portrait.jpg');"><div class="tag">Close-up Beauty Portrait</div></div>
+    </div>
+    <div class="gallery-cta reveal">
+      <a href="#" class="btn btn-outline">View Full Gallery</a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE LOOKS -->
+<section class="section-pad" style="background:var(--ivory);padding-left:0;padding-right:0;">
+  <div class="container reveal" style="margin-bottom:64px;">
+    <div class="section-head" style="margin-bottom:0;">
+      <div class="eyebrow" style="justify-content:center">Signature Collection</div>
+      <h2>Eight Looks. <span class="serif-i">One Philosophy.</span></h2>
+      <p>Each signature look is a starting point — refined in your trial session to match your features, outfit and the light of your venue.</p>
+    </div>
+  </div>
+  <div class="looks-rail reveal">
+    <div class="look-card"><span class="look-num">I — Royal</span><!-- IMAGE HERE: Royal Bridal Glam swatch -->
+<div class="swatch img-bg" style="background-image:url('images/look-royal-glam.jpg');background:#EAE3DC;"></div><h3>Royal Bridal Glam</h3><p>Deep golds, structured contour and a statement eye — built for heavy lehengas and gold jewellery.</p></div>
+    <div class="look-card"><span class="look-num">II — Soft</span><!-- IMAGE HERE: Soft Elegant Bride swatch -->
+<div class="swatch img-bg" style="background-image:url('images/look-soft-elegant.jpg');background:#EAE3DC;"></div><h3>Soft Elegant Bride</h3><p>Dewy skin, blushed cheeks and a softly defined eye for a romantic, light-filled finish.</p></div>
+    <div class="look-card"><span class="look-num">III — Minimal</span><!-- IMAGE HERE: Modern Minimal Bride swatch -->
+<div class="swatch img-bg" style="background-image:url('images/look-modern-minimal.jpg');background:#EAE3DC;"></div><h3>Modern Minimal Bride</h3><p>Skin-first base, neutral tones and barely-there definition for the contemporary bride.</p></div>
+    <div class="look-card"><span class="look-num">IV — Traditional</span><!-- IMAGE HERE: Traditional Wedding Bride swatch -->
+<div class="swatch img-bg" style="background-image:url('images/look-traditional.jpg');background:#EAE3DC;"></div><h3>Traditional Wedding Bride</h3><p>Rich reds, bold kohl eyes and traditional bindi detailing rooted in classic bridal artistry.</p></div>
+    <div class="look-card"><span class="look-num">V — Reception</span><!-- IMAGE HERE: Reception Queen Look swatch -->
+<div class="swatch img-bg" style="background-image:url('images/look-reception-queen.jpg');background:#EAE3DC;"></div><h3>Reception Queen Look</h3><p>Glam re-imagined — deeper tones, shimmer accents and a look built to photograph beautifully at night.</p></div>
+    <div class="look-card"><span class="look-num">VI — Airbrush</span><!-- IMAGE HERE: Luxury Airbrush Finish swatch -->
+<div class="swatch img-bg" style="background-image:url('images/look-airbrush.jpg');background:#EAE3DC;"></div><h3>Luxury Airbrush Finish</h3><p>Featherlight, fully blended coverage that holds for hours with a soft-focus camera finish.</p></div>
+    <div class="look-card"><span class="look-num">VII — HD</span><!-- IMAGE HERE: HD Bridal Finish swatch -->
+<div class="swatch img-bg" style="background-image:url('images/look-hd-finish.jpg');background:#EAE3DC;"></div><h3>HD Bridal Finish</h3><p>High-definition formulas designed to look flawless under studio lighting and 4K video.</p></div>
+    <div class="look-card"><span class="look-num">VIII — Celebrity</span><!-- IMAGE HERE: Celebrity Inspired Looks swatch -->
+<div class="swatch img-bg" style="background-image:url('images/look-celebrity.jpg');background:#EAE3DC;"></div><h3>Celebrity Inspired Looks</h3><p>Red-carpet techniques adapted for Indian skin tones, bridal wear and ceremony lighting.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section-pad" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">In The Studio</div>
+      <h2>Beauty <span class="serif-i">Services</span></h2>
+      <p>A complete bridal beauty experience — every service performed by trained artists using premium, skin-friendly products.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-cell"><span class="si">01</span><h4>Bridal Makeup</h4></div>
+      <div class="service-cell"><span class="si">02</span><h4>HD Makeup</h4></div>
+      <div class="service-cell"><span class="si">03</span><h4>Airbrush Makeup</h4></div>
+      <div class="service-cell"><span class="si">04</span><h4>Engagement Makeup</h4></div>
+      <div class="service-cell"><span class="si">05</span><h4>Reception Makeup</h4></div>
+      <div class="service-cell"><span class="si">06</span><h4>Party Makeup</h4></div>
+      <div class="service-cell"><span class="si">07</span><h4>Fashion Makeup</h4></div>
+      <div class="service-cell"><span class="si">08</span><h4>Bridal Hairstyling</h4></div>
+      <div class="service-cell"><span class="si">09</span><h4>Saree Draping</h4></div>
+      <div class="service-cell"><span class="si">10</span><h4>Jewelry Styling</h4></div>
+      <div class="service-cell"><span class="si">11</span><h4>Bridal Consultation</h4></div>
+      <div class="service-cell"><span class="si">12</span><h4>Pre-Wedding Beauty Sessions</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="section-pad" id="journey" style="background:var(--ivory);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">The Experience</div>
+      <h2>Your Bridal <span class="serif-i">Transformation</span></h2>
+      <p>From first consultation to your final touch-up before the camera — a guided journey designed around your wedding timeline.</p>
+    </div>
+    <div class="journey reveal">
+      <div class="journey-line"></div>
+      <div class="journey-row">
+        <div class="journey-text"><h3>Consultation</h3><p>We discuss your wedding vision, outfits, venue lighting and beauty goals in a relaxed one-on-one session.</p></div>
+        <div class="journey-num">01</div>
+        <!-- IMAGE HERE: Consultation photo -->
+        <div class="journey-step img-bg" style="background-image:url('images/journey-consultation.jpg');background:#EAE3DC;"></div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-text"><h3>Skin Analysis</h3><p>A close assessment of your skin type and tone to select formulas that suit and protect your skin.</p></div>
+        <div class="journey-num">02</div>
+        <!-- IMAGE HERE: Skin Analysis photo -->
+        <div class="journey-step img-bg" style="background-image:url('images/journey-skin-analysis.jpg');background:#EAE3DC;"></div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-text"><h3>Look Planning</h3><p>Together we choose your signature look, finalised against your outfit, jewellery and ceremony schedule.</p></div>
+        <div class="journey-num">03</div>
+        <!-- IMAGE HERE: Look Planning photo -->
+        <div class="journey-step img-bg" style="background-image:url('images/journey-look-planning.jpg');background:#EAE3DC;"></div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-text"><h3>Trial Session</h3><p>A full trial run so you can see, feel and refine your look well before the wedding day.</p></div>
+        <div class="journey-num">04</div>
+        <!-- IMAGE HERE: Trial Session photo -->
+        <div class="journey-step img-bg" style="background-image:url('images/journey-trial-session.jpg');background:#EAE3DC;"></div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-text"><h3>Wedding Day Transformation</h3><p>Your dedicated artist arrives prepared for a calm, beautifully-paced morning of transformation.</p></div>
+        <div class="journey-num">05</div>
+        <!-- IMAGE HERE: Wedding Day Transformation photo -->
+        <div class="journey-step img-bg" style="background-image:url('images/journey-wedding-day.jpg');background:#EAE3DC;"></div>
+      </div>
+      <div class="journey-row">
+        <div class="journey-text"><h3>Photography Ready Perfection</h3><p>A final review under camera-ready lighting to ensure your look holds beautifully through every shot.</p></div>
+        <div class="journey-num">06</div>
+        <!-- IMAGE HERE: Photography Ready Perfection photo -->
+        <div class="journey-step img-bg" style="background-image:url('images/journey-photo-ready.jpg');background:#EAE3DC;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">Why A2</div>
+      <h2>Why Brides <span class="serif-i">Choose Us</span></h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-cell"><span class="num">01</span><h4>Personalized Looks</h4><p>Every face is mapped individually — no templated bridal looks.</p></div>
+      <div class="why-cell"><span class="num">02</span><h4>Premium Products</h4><p>Internationally trusted, skin-friendly luxury formulas only.</p></div>
+      <div class="why-cell"><span class="num">03</span><h4>Long Lasting Makeup</h4><p>Built to last through ceremonies, dancing and travel.</p></div>
+      <div class="why-cell"><span class="num">04</span><h4>Skin Friendly Techniques</h4><p>Gentle layering methods suited to Indian skin types.</p></div>
+      <div class="why-cell"><span class="num">05</span><h4>Bridal Expertise</h4><p>Years of experience across every regional bridal tradition.</p></div>
+      <div class="why-cell"><span class="num">06</span><h4>Photography Ready Finish</h4><p>Tested under flash, video and natural daylight.</p></div>
+      <div class="why-cell"><span class="num">07</span><h4>Luxury Experience</h4><p>A calm, beautiful studio designed for your comfort.</p></div>
+      <div class="why-cell"><span class="num">08</span><h4>Attention To Detail</h4><p>From hairline to draping — nothing is left unfinished.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="section-pad" style="background:var(--ivory);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">The Transformation</div>
+      <h2>Before &amp; <span class="serif-i">After</span></h2>
+      <p>Drag the divider to see the difference our bridal artistry makes.</p>
+    </div>
+    <div class="ba-wrap reveal">
+      <div class="ba-slider" id="baSlider">
+        <!-- IMAGE HERE: "Before" photo -->
+        <div class="ba-before img-bg" style="background-image:url('images/before-photo.jpg');"><span class="ba-label">Before</span></div>
+        <!-- IMAGE HERE: "After" photo -->
+        <div class="ba-after img-bg" id="baAfter" style="background-image:url('images/after-photo.jpg');"><span class="ba-label">After</span></div>
+        <div class="ba-tag left">Natural</div>
+        <div class="ba-tag right">A2 Bridal Glam</div>
+        <div class="ba-divider" id="baDivider"><div class="ba-handle">↔</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-pad" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">157+ Reviews</div>
+      <h2>Stories From Our <span class="serif-i">Brides</span></h2>
+    </div>
+    <div class="test-grid reveal">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"From the trial to the wedding morning, every detail was thought through. My makeup looked fresh until 2am."</p>
+        <div class="test-name">Priya Sharma</div>
+        <div class="test-role">Wedding, Rohini · December 2025</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"The HD finish was unbelievable on camera — every photo looks editorial. Worth every rupee."</p>
+        <div class="test-name">Anjali Verma</div>
+        <div class="test-role">Reception, Narela · January 2026</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"They understood exactly the soft, minimal look I wanted for my engagement. Felt like myself, just elevated."</p>
+        <div class="test-name">Kavya Singh</div>
+        <div class="test-role">Engagement, Alipur · February 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM WALL -->
+<section class="section-pad" style="background:var(--ivory);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">@a2makeupstudio</div>
+      <h2>The Beauty <span class="serif-i">Wall</span></h2>
+    </div>
+    <div class="insta-grid reveal">
+      <!-- IMAGE HERE: Instagram photo 1 -->
+      <div class="insta-item img-bg ig1" style="background-image:url('images/instagram-1.jpg');"></div><!-- IMAGE HERE: Instagram photo 2 -->
+      <div class="insta-item img-bg ig2" style="background-image:url('images/instagram-2.jpg');"></div><!-- IMAGE HERE: Instagram photo 3 -->
+      <div class="insta-item img-bg ig3" style="background-image:url('images/instagram-3.jpg');"></div>
+      <!-- IMAGE HERE: Instagram photo 4 -->
+      <div class="insta-item img-bg ig4" style="background-image:url('images/instagram-4.jpg');"></div><!-- IMAGE HERE: Instagram photo 5 -->
+      <div class="insta-item img-bg ig5" style="background-image:url('images/instagram-5.jpg');"></div><!-- IMAGE HERE: Instagram photo 6 -->
+      <div class="insta-item img-bg ig6" style="background-image:url('images/instagram-6.jpg');"></div>
+      <!-- IMAGE HERE: Instagram photo 7 -->
+      <div class="insta-item img-bg ig7" style="background-image:url('images/instagram-7.jpg');"></div><!-- IMAGE HERE: Instagram photo 8 -->
+      <div class="insta-item img-bg ig8" style="background-image:url('images/instagram-8.jpg');"></div><!-- IMAGE HERE: Instagram photo 9 -->
+      <div class="insta-item img-bg ig9" style="background-image:url('images/instagram-9.jpg');"></div>
+      <!-- IMAGE HERE: Instagram photo 10 -->
+      <div class="insta-item img-bg ig10" style="background-image:url('images/instagram-10.jpg');"></div><!-- IMAGE HERE: Instagram photo 11 -->
+      <div class="insta-item img-bg ig11" style="background-image:url('images/instagram-11.jpg');"></div><!-- IMAGE HERE: Instagram photo 12 -->
+      <div class="insta-item img-bg ig12" style="background-image:url('images/instagram-12.jpg');"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">In Our Kit</div>
+      <h2>Premium <span class="serif-i">Essentials</span></h2>
+    </div>
+    <div class="products-grid reveal">
+      <div class="product-card"><!-- IMAGE HERE: Luxury HD Foundation photo -->
+      <div class="product-img img-bg" style="background-image:url('images/product-foundation.jpg');"><span class="pi">Foundation</span></div><h4>Luxury HD Foundation</h4><div class="pcat">Skin · Base</div></div>
+      <div class="product-card"><!-- IMAGE HERE: Bridal Prep Skincare photo -->
+      <div class="product-img img-bg" style="background-image:url('images/product-skincare.jpg');"><span class="pi">Skincare</span></div><h4>Bridal Prep Skincare</h4><div class="pcat">Pre-Makeup Care</div></div>
+      <div class="product-card"><!-- IMAGE HERE: Long-Wear Setting Spray photo -->
+      <div class="product-img img-bg" style="background-image:url('images/product-setting-spray.jpg');"><span class="pi">Setting Spray</span></div><h4>Long-Wear Setting Spray</h4><div class="pcat">Finishing</div></div>
+      <div class="product-card"><!-- IMAGE HERE: Professional Brush Set photo -->
+      <div class="product-img img-bg" style="background-image:url('images/product-brushes.jpg');"><span class="pi">Brushes</span></div><h4>Professional Brush Set</h4><div class="pcat">Tools</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO EXPERIENCE -->
+<section class="section-pad" style="background:var(--ivory);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">The Studio</div>
+      <h2>A Space Made For <span class="serif-i">Brides</span></h2>
+    </div>
+    <div class="studio-grid reveal">
+      <!-- IMAGE HERE: Luxury Mirrors & Beauty Stations -->
+      <div class="studio-item img-bg s1" style="background-image:url('images/studio-mirrors-stations.jpg');"><span>Luxury Mirrors &amp; Beauty Stations</span></div>
+      <!-- IMAGE HERE: Reception Area -->
+      <div class="studio-item img-bg s2" style="background-image:url('images/studio-reception-area.jpg');"><span>Reception Area</span></div>
+      <!-- IMAGE HERE: Professional Lighting Setup -->
+      <div class="studio-item img-bg s3" style="background-image:url('images/studio-lighting-setup.jpg');"><span>Professional Lighting Setup</span></div>
+      <!-- IMAGE HERE: Bridal Preparation Space -->
+      <div class="studio-item img-bg s4" style="background-image:url('images/studio-prep-space.jpg');"><span>Bridal Preparation Space</span></div>
+      <!-- IMAGE HERE: Comfort & Refreshments -->
+      <div class="studio-item img-bg s5" style="background-image:url('images/studio-comfort-refreshments.jpg');"><span>Comfort &amp; Refreshments</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOK FINDER QUIZ -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">Find Your Match</div>
+      <h2>Bridal Look <span class="serif-i">Finder</span></h2>
+      <p>Three quick questions to discover the signature look made for you.</p>
+    </div>
+    <div class="quiz-box reveal">
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="quizBar"></div></div>
+
+      <div class="quiz-step active" data-step="1">
+        <h3 style="font-size:1.4rem;margin-bottom:8px;">What's your wedding vibe?</h3>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="quizNext(1)">Grand &amp; Traditional</div>
+          <div class="quiz-opt" onclick="quizNext(1)">Modern &amp; Minimal</div>
+          <div class="quiz-opt" onclick="quizNext(1)">Romantic &amp; Soft</div>
+          <div class="quiz-opt" onclick="quizNext(1)">Glamorous &amp; Bold</div>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="2">
+        <h3 style="font-size:1.4rem;margin-bottom:8px;">Which finish do you prefer?</h3>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="quizNext(2)">Airbrushed &amp; Featherlight</div>
+          <div class="quiz-opt" onclick="quizNext(2)">HD &amp; Camera-Ready</div>
+          <div class="quiz-opt" onclick="quizNext(2)">Dewy &amp; Natural</div>
+          <div class="quiz-opt" onclick="quizNext(2)">Matte &amp; Defined</div>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="3">
+        <h3 style="font-size:1.4rem;margin-bottom:8px;">Pick your event</h3>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="quizResult()">Wedding Day</div>
+          <div class="quiz-opt" onclick="quizResult()">Reception</div>
+          <div class="quiz-opt" onclick="quizResult()">Engagement</div>
+          <div class="quiz-opt" onclick="quizResult()">Pre-Wedding Function</div>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="4">
+        <div class="quiz-result">
+          <div class="eyebrow" style="justify-content:center;margin-bottom:18px;">Your Match</div>
+          <h3>Soft Elegant Bride</h3>
+          <p>Based on your answers, a dewy, romantic finish with a softly defined eye will suit you beautifully. Bring this to your consultation and we'll refine it together.</p>
+          <a href="#booking" class="btn btn-gold">Book Consultation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN PLANNER -->
+<section class="section-pad" style="background:var(--ivory);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">Plan Ahead</div>
+      <h2>Wedding Countdown <span class="serif-i">Beauty Planner</span></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-when">30 Days Before</div>
+        <div class="tl-what"><h4>Begin Skin Prep</h4><p>Start a consistent skincare routine and schedule your trial session consultation.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">15 Days Before</div>
+        <div class="tl-what"><h4>Trial Session</h4><p>Test your signature look, hairstyling and draping together as a full preview.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">7 Days Before</div>
+        <div class="tl-what"><h4>Final Touch-Ups</h4><p>Brows, threading and any last skin treatments — nothing new or harsh this week.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">1 Day Before</div>
+        <div class="tl-what"><h4>Rest &amp; Hydrate</h4><p>Sleep early, stay hydrated, and confirm your morning timeline with the studio.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">Wedding Morning</div>
+        <div class="tl-what"><h4>The Transformation</h4><p>Your artist arrives on schedule for a calm, beautifully-paced glam session.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section-pad" id="booking">
+  <div class="container">
+    <div class="booking-wrap reveal">
+      <div class="booking-side">
+        <div class="eyebrow" style="margin-bottom:18px;">Reserve Your Date</div>
+        <h3>Luxury Booking <span class="serif-i">Experience</span></h3>
+        <p>Wedding dates fill quickly — secure your consultation early and we'll plan your full beauty timeline together.</p>
+        <ul>
+          <li>Personalised consultation &amp; skin analysis</li>
+          <li>Package selection across all services</li>
+          <li>Trial session scheduling</li>
+          <li>Instant confirmation via WhatsApp</li>
+        </ul>
+      </div>
+      <form class="booking-form" onsubmit="event.preventDefault(); alert('Thank you! We will confirm your consultation via WhatsApp shortly.');">
+        <div>
+          <label>Full Name</label>
+          <input type="text" required placeholder="Your name">
+        </div>
+        <div>
+          <label>Phone / WhatsApp</label>
+          <input type="tel" required placeholder="+91">
+        </div>
+        <div>
+          <label>Service</label>
+          <select>
+            <option>Bridal Makeup</option>
+            <option>Reception Makeup</option>
+            <option>Engagement Makeup</option>
+            <option>HD Makeup</option>
+            <option>Airbrush Makeup</option>
+            <option>Bridal Hairstyling &amp; Draping</option>
+            <option>Pre-Wedding Beauty Session</option>
+          </select>
+        </div>
+        <div>
+          <label>Wedding / Event Date</label>
+          <input type="date">
+        </div>
+        <button type="submit" class="btn btn-gold" style="border:none;cursor:pointer;justify-content:center;">Request Consultation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section-pad" id="location" style="background:var(--ivory);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center">Visit Us</div>
+      <h2>Find The <span class="serif-i">Studio</span></h2>
+    </div>
+    <div class="loc-wrap reveal">
+      <div class="loc-info">
+        <div class="eyebrow" style="margin-bottom:18px;">A2 MakeUp Studio</div>
+        <h3>Narela, Delhi</h3>
+        <address>
+          Gali Number 29,<br>
+          Main Swatantra Nagar Road,<br>
+          Swatantra Nagar, Narela,<br>
+          Delhi 110040
+        </address>
+        <a href="https://maps.app.goo.gl/tgLaEru7GRs7QXV4A" target="_blank" class="btn btn-gold" style="width:fit-content;">Get Directions</a>
+      </div>
+      <div class="loc-map">
+        <iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Swatantra+Nagar,+Narela,+Delhi+110040&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">A2 <span>Studio</span></div>
+        <p style="max-width:300px;">Luxury bridal makeup artistry in Narela, Delhi — where every bride is prepared for the most important day of her life.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a href="#portfolio">Portfolio</a></p>
+        <p><a href="#services">Services</a></p>
+        <p><a href="#journey">Experience</a></p>
+        <p><a href="#testimonials">Reviews</a></p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <p><a href="#services">Bridal Makeup</a></p>
+        <p><a href="#services">HD Makeup</a></p>
+        <p><a href="#services">Airbrush Makeup</a></p>
+        <p><a href="#services">Hairstyling &amp; Draping</a></p>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <p>Gali Number 29, Main Swatantra Nagar Road</p>
+        <p>Swatantra Nagar, Narela, Delhi 110040</p>
+        <p style="margin-top:12px;"><a href="https://wa.me/911234567890" target="_blank">WhatsApp Us</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 A2 MakeUp Studio. All rights reserved.</span>
+      <span>Best Bridal Makeup Artist in Narela &amp; Delhi NCR</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/911234567890?text=Hello%20A2%20MakeUp%20Studio%2C%0AI%20would%20like%20information%20about%20bridal%20makeup%20packages%2C%20HD%20makeup%2C%20airbrush%20makeup%2C%20bridal%20hairstyling%2C%20and%20booking%20availability." target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 3.6c-4.9 0-8.88 3.97-8.88 8.86 0 1.56.41 3.04 1.12 4.32L3 21l4.34-1.27a8.84 8.84 0 0 0 4.7 1.35h.01c4.89 0 8.87-3.97 8.87-8.86 0-2.37-.92-4.6-2.32-5.9zM12.06 19.7a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.8.82.83-2.73-.18-.28a7.36 7.36 0 0 1-1.13-3.9c0-4.07 3.32-7.39 7.4-7.39a7.35 7.35 0 0 1 7.38 7.4c0 4.08-3.32 7.4-7.39 7.4zm4.04-5.55c-.22-.11-1.3-.64-1.5-.71-.2-.08-.35-.11-.5.11-.15.22-.57.71-.7.86-.13.15-.26.16-.48.05-1.32-.66-2.19-1.18-3.06-2.68-.23-.4.23-.37.66-1.23.07-.15.04-.27-.04-.38-.08-.11-.5-1.21-.69-1.65-.18-.43-.37-.37-.5-.38h-.43c-.15 0-.38.06-.58.27-.2.22-.77.75-.77 1.83 0 1.08.79 2.12.9 2.27.11.15 1.53 2.34 3.72 3.19 1.85.72 2.22.58 2.62.54.4-.04 1.3-.53 1.48-1.04.18-.51.18-.95.13-1.04-.05-.1-.2-.16-.43-.27z"/></svg>
+</a>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+  <a href="#top" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="#portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Brides</a>
+  <a href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 5 5 .5-4 3.5 1 5-5-2.5L7 16l1-5-4-3.5L9 7z"/></svg>Services</a>
+  <a href="#testimonials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>Brides</a>
+  <a href="https://wa.me/911234567890" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</a>
+</div>
+
+<script>
+// Nav scroll state
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY>40);
+});
+
+// Shimmer particles
+const field=document.getElementById('shimmerField');
+for(let i=0;i<22;i++){
+  const s=document.createElement('div');
+  s.className='shimmer';
+  const size=Math.random()*6+3;
+  s.style.width=size+'px';s.style.height=size+'px';
+  s.style.left=Math.random()*100+'vw';
+  s.style.bottom=(-10-Math.random()*20)+'vh';
+  s.style.setProperty('--drift',(Math.random()*120-60)+'px');
+  s.style.animationDuration=(Math.random()*14+12)+'s';
+  s.style.animationDelay=(Math.random()*14)+'s';
+  field.appendChild(s);
+}
+
+// Hero slider
+const slides=document.querySelectorAll('.hero-slide');
+const dotsWrap=document.getElementById('heroDots');
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='hero-dot'+(i===0?' active':'');
+  d.onclick=()=>showSlide(i);
+  dotsWrap.appendChild(d);
+});
+let current=0;
+function showSlide(i){
+  slides[current].classList.remove('active');
+  document.querySelectorAll('.hero-dot')[current].classList.remove('active');
+  current=i;
+  slides[current].classList.add('active');
+  document.querySelectorAll('.hero-dot')[current].classList.add('active');
+}
+setInterval(()=>showSlide((current+1)%slides.length),6000);
+
+// Before/after slider
+const baSlider=document.getElementById('baSlider');
+const baAfter=document.getElementById('baAfter');
+const baDivider=document.getElementById('baDivider');
+let dragging=false;
+function setBA(x){
+  const rect=baSlider.getBoundingClientRect();
+  let pct=((x-rect.left)/rect.width)*100;
+  pct=Math.max(0,Math.min(100,pct));
+  baAfter.style.clipPath=`inset(0 0 0 ${pct}%)`;
+  baDivider.style.left=pct+'%';
+}
+baDivider.addEventListener('pointerdown',()=>dragging=true);
+window.addEventListener('pointerup',()=>dragging=false);
+window.addEventListener('pointermove',e=>{if(dragging)setBA(e.clientX);});
+baSlider.addEventListener('click',e=>setBA(e.clientX));
+
+// Quiz
+let quizStep=1;
+function quizNext(from){
+  document.querySelector(`.quiz-step[data-step="${from}"]`).classList.remove('active');
+  quizStep=from+1;
+  document.querySelector(`.quiz-step[data-step="${quizStep}"]`).classList.add('active');
+  document.getElementById('quizBar').style.width=(quizStep*33)+'%';
+}
+function quizResult(){
+  document.querySelector('.quiz-step[data-step="3"]').classList.remove('active');
+  document.querySelector('.quiz-step[data-step="4"]').classList.add('active');
+  document.getElementById('quizBar').style.width='100%';
+}
+
+// Reveal on scroll
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// Mobile nav active state
+const mobileLinks=document.querySelectorAll('.mobile-nav a');
+window.addEventListener('scroll',()=>{
+  let idx=0;
+  const sections=['#top','#portfolio','#services','#testimonials'];
+  sections.forEach((s,i)=>{
+    const el=document.querySelector(s);
+    if(el && window.scrollY>=el.offsetTop-200) idx=i;
+  });
+  mobileLinks.forEach((l,i)=>l.classList.toggle('active', i===idx));
+});
+</script>
+</body>
+</html>
